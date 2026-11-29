@@ -744,7 +744,7 @@ let beatGrid = [];
 function buildBeatGrid() {
   beatGrid = [];
   if (!currentMidi) return;
-  const {duration, segments, tickPerBeat} = currentMidi;
+  const {duration, segments, tickPerBeat, den} = currentMidi;
   if (!segments || !tickPerBeat) return; // SMPTE ou imprévu : repli sur tempo constant
   // ppq = ticks par noire ; tickPerBeat = ppq * 4 / den
   const ppq = tickPerBeat * Math.max(1, den) / 4;
